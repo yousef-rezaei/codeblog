@@ -1,0 +1,32 @@
+<html lang="en">
+  <%- include('./partials/head.ejs')  %>
+  <body>
+    <% const name = "Yousef" %>
+    <%- include('./partials/nav.ejs')  %>
+
+    <!-- ORIGINAL LOGIC + ELEMENTS KEPT, JUST CLASSES/WRAPPERS ADDED -->
+    <main class="blogs content container">
+      <header class="page-head">
+        <h2>All Blogs</h2>
+        <p class="muted">Welcome, <strong><%= name %></strong> 👋</p>
+      </header>
+
+      <% if(blogs.length> 0) { %>
+        <div class="grid">
+          <% blogs.forEach(blog => { %>
+            
+            <article class="blog-card card">
+              <h3 class="title"><%= blog.title %></h3>
+              <p class="snippet"><%= blog.snippet %></p>
+              <a class="btn ghost" href="/blogs/<%= blog._id %>">Read more</a>
+            </article>
+          <% }); %>
+        </div>
+      <% } else { %>
+        <p class="empty">There are no Blogs to Display...</p>
+      <% } %>
+    </main>
+
+    <%- include('./partials/footer.ejs')  %>
+  </body>
+</html>

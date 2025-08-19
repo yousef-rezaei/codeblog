@@ -1,0 +1,26 @@
+<nav class="nav">
+  <div class="site-title container">
+    <a href="/" class="brand-link"><h1>Code Blog</h1></a>
+    <p>Great Site Ever</p>
+  </div>
+
+  <ul class="nav-links container">
+    <% const currentPath = (typeof path === 'string') ? path : '/'; %>
+    <% const blogsActive =
+         (currentPath === '/' || currentPath === '/blogs' ||
+          (currentPath.startsWith('/blogs/') && currentPath !== '/blogs/create')); %>
+
+    <li>
+      <a href="/" class="pill <%= blogsActive ? 'active' : '' %>"
+         <%- blogsActive ? 'aria-current="page"' : '' %>>Blogs</a>
+    </li>
+    <li>
+      <a href="/about" class="pill <%= currentPath === '/about' ? 'active' : '' %>"
+         <%- currentPath === '/about' ? 'aria-current="page"' : '' %>>About</a>
+    </li>
+    <li>
+      <a href="/blogs/create" class="pill accent <%= currentPath === '/blogs/create' ? 'active' : '' %>"
+         <%- currentPath === '/blogs/create' ? 'aria-current="page"' : '' %>>New Blog</a>
+    </li>
+  </ul>
+</nav>

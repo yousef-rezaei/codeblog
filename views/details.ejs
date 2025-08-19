@@ -1,0 +1,47 @@
+<html lang="en">
+  <%- include('./partials/head.ejs') %>
+  <body>
+    <%- include('./partials/nav.ejs') %>
+
+    <main class="content container">
+      <article class="details card">
+        <header class="details-head">
+          <h1 class="title"><%= blog.title %></h1>
+
+          <% if (blog.createdAt) { %>
+            <p class="meta muted">
+              Posted on
+              <time datetime="<%= blog.createdAt.toISOString ? blog.createdAt.toISOString() : blog.createdAt %>">
+                <%= new Date(blog.createdAt).toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: '2-digit' }) %>
+              </time>
+            </p>
+          <% } %>
+        </header>
+
+        <div class="details-body">
+          <p><%= blog.body %></p>
+        </div>
+
+        <footer class="details-actions">
+          <a href="/" class="btn ghost">← All Blogs</a>
+          <a  class="btn danger delete" data-doc="<%= blog._id %>">Delete</a>
+        </footer>
+      </article>
+    </main>
+
+    <%- include('./partials/footer.ejs') %>
+    <script>
+      const trashDoc = document.querySelector('a.delete')
+      trashDoc.addEventListener('click', (e) =>{
+        const endpoint = `/blogs/${trashDoc.dataset.doc}`
+
+        fetch(endpoint, {
+          method: 'DELETE'
+        })
+        .then((response) => response.json())
+        .then((data) => window.location.href = data.redirect)
+        .catch(err => console.log(err))
+      })
+    </script>
+  </body>
+</html>
